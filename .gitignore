@@ -30,3 +30,5 @@ bin/
 ### Mac OS ###
 .DS_Store
 /src/DataManager/AllBooks.ser
+/AllBooks.ser
+/AllBooks.ser.tmp
