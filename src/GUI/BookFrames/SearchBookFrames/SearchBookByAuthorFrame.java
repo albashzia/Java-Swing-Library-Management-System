@@ -5,12 +5,16 @@ import GUI.AdditionalClasses.CreateExitButton;
 import GUI.AdditionalClasses.CreateLabel;
 import GUI.AdditionalClasses.CreateSubmitButton;
 
+import GUI.AdditionalClasses.CreateDialogBox;
+import Service.BooksService;
+import GUI.BookFrames.DisplayBookFrame;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
 public class SearchBookByAuthorFrame implements ActionListener {
+    BooksService service = new BooksService();
     JFrame sbaFrame = new JFrame();
     CreateBackButton backButton = new CreateBackButton();
     CreateExitButton exitButton = new CreateExitButton();
@@ -37,6 +41,7 @@ public class SearchBookByAuthorFrame implements ActionListener {
         authorTextField.setBackground(Color.BLACK);
         authorTextField.setCaretColor(Color.WHITE);
 
+        sb.addActionListener(this);
         backButton.addActionListener(this);
 
         sbaFrame.add(sb);
@@ -50,9 +55,17 @@ public class SearchBookByAuthorFrame implements ActionListener {
 
     @Override
     public void actionPerformed(ActionEvent e){
-        if (e.getSource()==backButton){
+        if (e.getSource() == backButton){
             sbaFrame.dispose();
             new SearchBookFrame();
+            return;
+        }
+        if (e.getSource() == sb){
+            try {
+                CreateDialogBox.showResults(DisplayBookFrame.createTable(service.searchBookByAuthor(authorTextField.getText())));
+            } catch (IllegalArgumentException | IllegalStateException ex){
+                new CreateDialogBox("Error", ex.getMessage());
+            }
         }
     }
 }
