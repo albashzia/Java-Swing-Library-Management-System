@@ -29,8 +29,17 @@ public class DisplayBookFrame implements ActionListener {
         dbFrame.setLocationRelativeTo(null);
         dbFrame.setTitle("Display Book");
 
-        JTable table = createTable(manager.returnBooksArrayList());
-        JScrollPane scrollPane = new JScrollPane(table);
+        ArrayList<Book> books = manager.returnBooksArrayList();
+        ArrayList<Book> availableBooks = new ArrayList<>(books);
+        availableBooks.removeIf(book -> book.getQuantity() <= 0);
+
+        JCheckBox availableOnly = new JCheckBox("Available books only", true);
+        availableOnly.setBounds(50,110,250,30);
+        JScrollPane scrollPane = new JScrollPane(createTable(availableBooks));
+        availableOnly.addActionListener(e -> {
+            scrollPane.setViewportView(createTable(availableOnly.isSelected() ? availableBooks : books));
+        });
+        dbFrame.add(availableOnly);
         scrollPane.setBounds(50,150,700,300);
 
         backButton.addActionListener(this);
