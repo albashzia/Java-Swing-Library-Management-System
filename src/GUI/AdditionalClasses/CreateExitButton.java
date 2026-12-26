@@ -7,11 +7,9 @@ import java.awt.event.ActionListener;
 
 public class CreateExitButton extends JButton implements ActionListener {
     public CreateExitButton(){
-        this.setBackground(Color.BLACK);
-        this.setForeground(Color.WHITE);
-        this.setBounds(650,470,100,50);
-        this.setText("Exit");
-        this.setFocusable(false);
+        super("Exit");
+        CreateFrameButton.style(this, Color.WHITE, new Color(151, 57, 46));
+        setBounds(650,470,100,50);
         this.addActionListener(this);
     }
     @Override
