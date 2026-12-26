@@ -13,6 +13,16 @@ public class BooksService {
     private final ArrayListsManager manager = ArrayListsManager.instance;
     private final ArrayList<Book> bookArrayList = manager.returnBooksArrayList();
 
+    public ArrayList<Book> getBooks(){
+        return new ArrayList<>(bookArrayList);
+    }
+
+    public ArrayList<Book> getAvailableBooks(){
+        ArrayList<Book> available = getBooks();
+        available.removeIf(book -> book.getQuantity() <= 0);
+        return available;
+    }
+
     public boolean addBook(String id,String name,String author,int quantity){
         if (searchBookById(id) != null){
             throw new IllegalArgumentException("Book ID already exists.");
