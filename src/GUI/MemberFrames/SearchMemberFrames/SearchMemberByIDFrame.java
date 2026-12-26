@@ -5,6 +5,10 @@ import GUI.AdditionalClasses.CreateExitButton;
 import GUI.AdditionalClasses.CreateLabel;
 import GUI.AdditionalClasses.CreateSubmitButton;
 
+import GUI.AdditionalClasses.CreateDialogBox;
+import Service.MembersService;
+import GUI.MemberFrames.DisplayMembersFrame;
+import java.util.Collections;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
@@ -12,6 +16,7 @@ import java.awt.event.ActionListener;
 
 public class SearchMemberByIDFrame implements ActionListener {
 
+    MembersService service = new MembersService();
     JFrame smiFrame = new JFrame();
     CreateLabel label = new CreateLabel("Search Member by ID");
     CreateExitButton exitButton = new CreateExitButton();
@@ -37,6 +42,7 @@ public class SearchMemberByIDFrame implements ActionListener {
         idTextField.setBackground(Color.BLACK);
         idTextField.setCaretColor(Color.WHITE);
 
+        submitButton.addActionListener(this);
         backButton.addActionListener(this);
 
         smiFrame.add(submitButton);
@@ -50,9 +56,17 @@ public class SearchMemberByIDFrame implements ActionListener {
 
     @Override
     public void actionPerformed(ActionEvent e){
-        if(e.getSource()==backButton){
+        if (e.getSource() == backButton){
             smiFrame.dispose();
             new SearchMemberFrame();
+            return;
+        }
+        if (e.getSource() == submitButton){
+            try {
+                CreateDialogBox.showResults(DisplayMembersFrame.createTable(Collections.singletonList(service.requireMember(idTextField.getText()))));
+            } catch (IllegalArgumentException | IllegalStateException ex){
+                new CreateDialogBox("Error", ex.getMessage());
+            }
         }
     }
 }
