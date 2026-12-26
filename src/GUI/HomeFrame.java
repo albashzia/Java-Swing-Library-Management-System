@@ -2,6 +2,7 @@ package GUI;
 
 import GUI.AdditionalClasses.CreateFrameButton;
 import GUI.AdditionalClasses.CreateLabel;
+import GUI.AdditionalClasses.CreateSubmitButton;
 import GUI.BookFrames.BooksHomeFrame;
 import GUI.MemberFrames.MembersHomeFrame;
 import GUI.RoomFrames.RoomsHomeFrame;
@@ -13,41 +14,22 @@ import java.awt.event.ActionListener;
 public class HomeFrame implements ActionListener {
 
     JFrame homeFrame = new JFrame();
-    CreateFrameButton button1 = new CreateFrameButton("Books Management",80,160);
-    CreateFrameButton button2 = new CreateFrameButton("Member Management",300,160);
-    CreateFrameButton button3 = new CreateFrameButton("Room Management",520,160);
+    CreateFrameButton button1 = new CreateFrameButton("Books Management");
+    CreateFrameButton button2 = new CreateFrameButton("Member Management");
+    CreateFrameButton button3 = new CreateFrameButton("Room Management");
 
     CreateLabel label = new CreateLabel("Library Management System");
 
-    JButton exitButton = new JButton();
+    JButton exitButton = new CreateSubmitButton("Exit");
 
     public HomeFrame(){
-
-        homeFrame.setSize(800,600);
-        homeFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        homeFrame.setLayout(null);
-        homeFrame.setLocationRelativeTo(null);
-        homeFrame.setTitle("Library Management System");
-
         button1.addActionListener(this);
         button2.addActionListener(this);
         button3.addActionListener(this);
-
-        exitButton.setSize(240,50);
-        exitButton.setLocation(280,400);
-        exitButton.setText("Exit");
-        exitButton.setFocusable(false);
         exitButton.addActionListener(this);
 
-
-        homeFrame.add(button1);
-        homeFrame.add(button2);
-        homeFrame.add(button3);
-
-        homeFrame.add(exitButton);
-
-        homeFrame.add(label);
-
+        JScrollPane menu = CreateFrameButton.menu(button1, button2, button3);
+        label.install(homeFrame, menu, null, exitButton);
         homeFrame.setVisible(true);
     }
 
