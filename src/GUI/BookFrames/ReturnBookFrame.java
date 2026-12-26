@@ -5,6 +5,8 @@ import GUI.AdditionalClasses.CreateExitButton;
 import GUI.AdditionalClasses.CreateLabel;
 import GUI.AdditionalClasses.CreateSubmitButton;
 
+import GUI.AdditionalClasses.CreateDialogBox;
+import Service.BooksService;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
@@ -12,6 +14,7 @@ import java.awt.event.ActionListener;
 
 public class ReturnBookFrame implements ActionListener {
 
+    BooksService service = new BooksService();
     JFrame rbFrame = new JFrame();
     CreateBackButton backButton = new CreateBackButton();
     CreateExitButton exitButton = new CreateExitButton();
@@ -50,6 +53,7 @@ public class ReturnBookFrame implements ActionListener {
         memberIdTextField.setBackground(Color.BLACK);
         memberIdTextField.setCaretColor(Color.WHITE);
 
+        sb.addActionListener(this);
         backButton.addActionListener(this);
 
         rbFrame.add(sb);
@@ -65,7 +69,20 @@ public class ReturnBookFrame implements ActionListener {
 
     @Override
     public void actionPerformed(ActionEvent e){
-        rbFrame.dispose();
-        new BooksHomeFrame();
+        if (e.getSource() == backButton){
+            rbFrame.dispose();
+            new BooksHomeFrame();
+            return;
+        }
+        if (e.getSource() == sb){
+            try {
+                service.returnBook(idTextField.getText(), memberIdTextField.getText());
+                new CreateDialogBox("Success", "Book returned.");
+                idTextField.setText("");
+                memberIdTextField.setText("");
+            } catch (IllegalArgumentException | IllegalStateException ex){
+                new CreateDialogBox("Error", ex.getMessage());
+            }
+        }
     }
 }
