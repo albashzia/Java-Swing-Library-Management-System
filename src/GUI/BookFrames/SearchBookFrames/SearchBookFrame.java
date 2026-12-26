@@ -16,31 +16,19 @@ public class SearchBookFrame implements ActionListener {
     CreateBackButton backButton = new CreateBackButton();
     CreateExitButton exitButton = new CreateExitButton();
 
-    CreateFrameButton button1 = new CreateFrameButton("Use Book ID",100,200);
-    CreateFrameButton button2 = new CreateFrameButton("Use Book Title",320,200);
-    CreateFrameButton button3 = new CreateFrameButton("Use Author Name",540,200);
+    CreateFrameButton button1 = new CreateFrameButton("Use Book ID");
+    CreateFrameButton button2 = new CreateFrameButton("Use Book Title");
+    CreateFrameButton button3 = new CreateFrameButton("Use Author Name");
     CreateLabel label1 = new CreateLabel("Search a Book");
 
     public SearchBookFrame(){
-
-        sbFrame.setSize(800,600);
-        sbFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        sbFrame.setLayout(null);
-        sbFrame.setLocationRelativeTo(null);
-        sbFrame.setTitle("Search Book");
-
         button1.addActionListener(this);
         button2.addActionListener(this);
         button3.addActionListener(this);
-
         backButton.addActionListener(this);
 
-        sbFrame.add(exitButton);
-        sbFrame.add(button1);
-        sbFrame.add(button2);
-        sbFrame.add(button3);
-        sbFrame.add(label1);
-        sbFrame.add(backButton);
+        JScrollPane menu = CreateFrameButton.menu(button1, button2, button3);
+        label1.install(sbFrame, menu, backButton, exitButton);
         sbFrame.setVisible(true);
     }
 
