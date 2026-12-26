@@ -5,12 +5,15 @@ import GUI.AdditionalClasses.CreateExitButton;
 import GUI.AdditionalClasses.CreateLabel;
 import GUI.AdditionalClasses.CreateSubmitButton;
 
+import GUI.AdditionalClasses.CreateDialogBox;
+import Service.RoomsService;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
 public class CancelReservationFrame implements ActionListener {
+    RoomsService service = new RoomsService();
     JFrame crFrame = new JFrame();
     CreateBackButton backButton = new CreateBackButton();
     CreateLabel label1 = new CreateLabel("Cancel Reservation");
@@ -36,6 +39,7 @@ public class CancelReservationFrame implements ActionListener {
         roomNumberTextField.setBackground(Color.BLACK);
         roomNumberTextField.setCaretColor(Color.WHITE);
 
+        submitButton.addActionListener(this);
         backButton.addActionListener(this);
 
         crFrame.add(roomNumberLabel);
@@ -48,9 +52,19 @@ public class CancelReservationFrame implements ActionListener {
     }
     @Override
     public void actionPerformed(ActionEvent e){
-        if (e.getSource()==backButton){
+        if (e.getSource() == backButton){
             crFrame.dispose();
             new RoomsHomeFrame();
+            return;
+        }
+        if (e.getSource() == submitButton){
+            try {
+                service.cancelReservation(roomNumberTextField.getText());
+                new CreateDialogBox("Success", "Reservation cancelled.");
+                roomNumberTextField.setText("");
+            } catch (IllegalArgumentException | IllegalStateException ex){
+                new CreateDialogBox("Error", ex.getMessage());
+            }
         }
     }
 }
