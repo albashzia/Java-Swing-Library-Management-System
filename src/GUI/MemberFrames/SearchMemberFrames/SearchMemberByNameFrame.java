@@ -9,7 +9,6 @@ import GUI.AdditionalClasses.CreateDialogBox;
 import Service.MembersService;
 import GUI.MemberFrames.DisplayMembersFrame;
 import javax.swing.*;
-import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
@@ -19,39 +18,20 @@ public class SearchMemberByNameFrame implements ActionListener {
     JFrame smnFrame = new JFrame();
     CreateLabel label = new CreateLabel("Search Member by Name");
     CreateExitButton exitButton = new CreateExitButton();
-    CreateSubmitButton submitButton = new CreateSubmitButton(350,270,"Search");
-    JLabel nameLabel = new JLabel();
+    CreateSubmitButton submitButton = new CreateSubmitButton("Search");
     JTextField nameTextField = new JTextField();
     CreateBackButton backButton = new CreateBackButton();
 
     SearchMemberByNameFrame(){
-        smnFrame.setSize(800,600);
-        smnFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        smnFrame.setLayout(null);
-        smnFrame.setLocationRelativeTo(null);
-        smnFrame.setTitle("Search Members by Name");
-
-        nameLabel.setText("Enter Member Name : ");
-        nameLabel.setBounds(10,150,200,100);
-        nameLabel.setFont(new Font("Cosmic Sans",Font.PLAIN,20));
-
-        nameTextField.setBounds(10,220,760,30);
-        nameTextField.setFont(new Font("Consolas",Font.BOLD,20));
-        nameTextField.setForeground(Color.WHITE);
-        nameTextField.setBackground(Color.BLACK);
-        nameTextField.setCaretColor(Color.WHITE);
-
         submitButton.addActionListener(this);
         backButton.addActionListener(this);
 
-        smnFrame.add(submitButton);
-        smnFrame.add(nameTextField);
-        smnFrame.add(nameLabel);
-        smnFrame.add(backButton);
-        smnFrame.add(exitButton);
-        smnFrame.add(label);
+        JScrollPane form = submitButton.form(smnFrame,
+                CreateSubmitButton.field("Member name", nameTextField));
+        label.install(smnFrame, form, backButton, exitButton);
         smnFrame.setVisible(true);
     }
+
     @Override
     public void actionPerformed(ActionEvent e){
         if (e.getSource() == backButton){
