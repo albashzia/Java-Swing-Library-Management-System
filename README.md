@@ -11,6 +11,12 @@ A desktop practice project for learning Java Swing, event handling, collections 
 
 IDs are case-insensitive. Title, author and name searches accept partial matches. Book quantity shows available copies. A member can borrow one copy of a given book at a time. Return all copies before removing a book. Clear a member's loans and reservations before removing the member.
 
+## Using the interface
+
+Resize the window to switch between one, two or three menu columns. Forms scroll in short windows, and wide tables scroll horizontally to keep column headings readable. Use Tab to move between fields and Enter to submit a form.
+
+In **Books Management** > **Display Books**, clear **Available books only** to include titles with no copies left.
+
 ## Requirements
 
 Use a JDK 8 or newer with a graphical desktop. The application uses the Java standard library, Swing and AWT. No external dependencies or build tools are required.
