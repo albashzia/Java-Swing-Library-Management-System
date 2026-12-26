@@ -1,25 +1,25 @@
 package GUI.MemberFrames;
 
-import Code.ArrayListsManager;
-import Code.Member;
 import GUI.AdditionalClasses.CreateBackButton;
 import GUI.AdditionalClasses.CreateExitButton;
 import GUI.AdditionalClasses.CreateLabel;
 import GUI.AdditionalClasses.CreateSubmitButton;
 
+import GUI.AdditionalClasses.CreateDialogBox;
+import Service.MembersService;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
 public class RegisterMemberFrame implements ActionListener {
+    MembersService service = new MembersService();
     JFrame rmFrame = new JFrame();
     CreateBackButton backButton = new CreateBackButton();
     CreateExitButton exitButton = new CreateExitButton();
     CreateLabel label1 = new CreateLabel("Register a Member");
     CreateSubmitButton submitButton = new CreateSubmitButton(350,400,100,50,"Register");
 
-    ArrayListsManager manager = ArrayListsManager.instance;
 
     JLabel idLabel = new JLabel();
     JLabel nameLabel = new JLabel();
@@ -99,18 +99,22 @@ public class RegisterMemberFrame implements ActionListener {
     }
     @Override
     public void actionPerformed(ActionEvent e){
-        if(e.getSource()==backButton){
+        if (e.getSource() == backButton){
             rmFrame.dispose();
             new MembersHomeFrame();
+            return;
         }
-
         if (e.getSource() == submitButton){
-            String id = idTextField.getText();
-            String name = nameTextField.getText();
-            String number = phoneTextField.getText();
-            String email = emailTextField.getText();
-            Member member = new Member(id,name,number,email);
-            manager.addMember(member);
+            try {
+                service.registerMember(idTextField.getText(), nameTextField.getText(), phoneTextField.getText(), emailTextField.getText());
+                new CreateDialogBox("Success", "Member registered.");
+                idTextField.setText("");
+                nameTextField.setText("");
+                phoneTextField.setText("");
+                emailTextField.setText("");
+            } catch (IllegalArgumentException | IllegalStateException ex){
+                new CreateDialogBox("Error", ex.getMessage());
+            }
         }
     }
 }
