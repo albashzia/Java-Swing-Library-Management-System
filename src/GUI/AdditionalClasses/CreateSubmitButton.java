@@ -72,7 +72,13 @@ public class CreateSubmitButton extends JButton {
         card.setPreferredSize(new Dimension(580, card.getPreferredSize().height));
         card.setMaximumSize(new Dimension(580, card.getPreferredSize().height));
 
-        JPanel body = new JPanel();
+        JPanel body = new JPanel(){
+            @Override
+            public Dimension getPreferredSize(){
+                // Let the card shrink to the viewport while retaining its full height.
+                return new Dimension(0, card.getPreferredSize().height + 32);
+            }
+        };
         body.setLayout(new BoxLayout(body, BoxLayout.X_AXIS));
         body.setBorder(BorderFactory.createEmptyBorder(16, 18, 16, 18));
         body.setBackground(CreateLabel.PAPER);
