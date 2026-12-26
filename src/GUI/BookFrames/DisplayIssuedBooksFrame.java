@@ -7,6 +7,7 @@ import GUI.AdditionalClasses.CreateLabel;
 import Code.IssuedBook;
 import Service.BooksService;
 import java.util.List;
+import GUI.AdditionalClasses.CreateDialogBox;
 import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -20,22 +21,13 @@ public class DisplayIssuedBooksFrame implements ActionListener {
 
     DisplayIssuedBooksFrame(){
 
-        dibFrame.setSize(800,600);
-        dibFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        dibFrame.setLayout(null);
-        dibFrame.setLocationRelativeTo(null);
-        dibFrame.setTitle("Display Issued Books");
-
         JTable table = createTable(new BooksService().getIssuedBooks());
         JScrollPane scrollPane = new JScrollPane(table);
-        scrollPane.setBounds(50,150,700,300);
-        dibFrame.add(scrollPane);
 
         backButton.addActionListener(this);
 
-        dibFrame.add(exitButton);
-        dibFrame.add(label1);
-        dibFrame.add(backButton);
+        JPanel body = CreateDialogBox.tablePanel(scrollPane, null);
+        label1.install(dibFrame, body, backButton, exitButton);
         dibFrame.setVisible(true);
     }
 
@@ -50,9 +42,7 @@ public class DisplayIssuedBooksFrame implements ActionListener {
             data[i][3] = loan.getMember().getName();
             data[i][4] = loan.getIssueDate();
         }
-        JTable table = new JTable(data, columns);
-        table.setDefaultEditor(Object.class, null);
-        return table;
+        return CreateDialogBox.table(data, columns);
     }
 
     @Override
