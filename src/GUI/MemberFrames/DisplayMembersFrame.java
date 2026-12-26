@@ -27,21 +27,7 @@ public class DisplayMembersFrame implements ActionListener {
         dmFrame.setLocationRelativeTo(null);
         dmFrame.setTitle("Display Members");
 
-        String[] columns = {"Ids", "Names", "Phone Numbers", "Emails"};
-
-        ArrayList<Member> memberArrayList = manager.returnMembersArrayList();
-
-        String[][] data = new String[memberArrayList.size()][4];
-
-        for (int i = 0; i < memberArrayList.size(); i++){
-            data[i][0] = memberArrayList.get(i).getId();
-            data[i][1] = memberArrayList.get(i).getName();
-            data[i][2] = memberArrayList.get(i).getPhoneNumber();
-            data[i][3] = memberArrayList.get(i).getEmail();
-        }
-
-        JTable table = new JTable(data,columns);
-
+        JTable table = createTable(manager.returnMembersArrayList());
         JScrollPane scrollPane = new JScrollPane(table);
         scrollPane.setBounds(100,150,600,300);
 
@@ -53,6 +39,24 @@ public class DisplayMembersFrame implements ActionListener {
         dmFrame.add(backButton);
         dmFrame.setVisible(true);
     }
+    public static JTable createTable(java.util.List<Member> memberArrayList){
+        String[] columns = {"Ids", "Names", "Phone Numbers", "Emails"};
+
+
+        String[][] data = new String[memberArrayList.size()][4];
+
+        for (int i = 0; i < memberArrayList.size(); i++){
+            data[i][0] = memberArrayList.get(i).getId();
+            data[i][1] = memberArrayList.get(i).getName();
+            data[i][2] = memberArrayList.get(i).getPhoneNumber();
+            data[i][3] = memberArrayList.get(i).getEmail();
+        }
+
+        JTable table = new JTable(data,columns);
+        table.setDefaultEditor(Object.class, null);
+        return table;
+    }
+
     @Override
     public void actionPerformed(ActionEvent e){
         if (e.getSource()==backButton){
