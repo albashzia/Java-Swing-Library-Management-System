@@ -6,6 +6,7 @@ import GUI.AdditionalClasses.CreateBackButton;
 import GUI.AdditionalClasses.CreateExitButton;
 import GUI.AdditionalClasses.CreateLabel;
 
+import GUI.AdditionalClasses.CreateDialogBox;
 import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -20,27 +21,17 @@ public class DisplayMembersFrame implements ActionListener {
 
     DisplayMembersFrame(){
 
-        dmFrame.setSize(800,600);
-        dmFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        dmFrame.setLayout(null);
-        dmFrame.setLocationRelativeTo(null);
-        dmFrame.setTitle("Display Members");
-
         JTable table = createTable(service.getMembers());
         JScrollPane scrollPane = new JScrollPane(table);
-        scrollPane.setBounds(100,150,600,300);
 
         backButton.addActionListener(this);
 
-        dmFrame.add(scrollPane);
-        dmFrame.add(exitButton);
-        dmFrame.add(label1);
-        dmFrame.add(backButton);
+        JPanel body = CreateDialogBox.tablePanel(scrollPane, null);
+        label1.install(dmFrame, body, backButton, exitButton);
         dmFrame.setVisible(true);
     }
     public static JTable createTable(java.util.List<Member> memberArrayList){
-        String[] columns = {"Ids", "Names", "Phone Numbers", "Emails"};
-
+        String[] columns = {"Member ID", "Name", "Phone number", "Email"};
 
         String[][] data = new String[memberArrayList.size()][4];
 
@@ -51,9 +42,7 @@ public class DisplayMembersFrame implements ActionListener {
             data[i][3] = memberArrayList.get(i).getEmail();
         }
 
-        JTable table = new JTable(data,columns);
-        table.setDefaultEditor(Object.class, null);
-        return table;
+        return CreateDialogBox.table(data, columns);
     }
 
     @Override
