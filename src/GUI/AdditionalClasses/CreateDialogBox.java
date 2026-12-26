@@ -5,12 +5,25 @@ import javax.swing.table.JTableHeader;
 import java.awt.*;
 
 public class CreateDialogBox extends JDialog {
+    private static Window visibleOwner(){
+        Window active = KeyboardFocusManager.getCurrentKeyboardFocusManager().getActiveWindow();
+        if (active != null && active.isShowing()){
+            return active;
+        }
+        for (Frame frame : Frame.getFrames()){
+            if (frame.isShowing()){
+                return frame;
+            }
+        }
+        return null;
+    }
+
     public CreateDialogBox(String title, String text){
         this(title, new JLabel(text));
     }
 
     private CreateDialogBox(String title, JComponent content){
-        super(KeyboardFocusManager.getCurrentKeyboardFocusManager().getActiveWindow(),
+        super(visibleOwner(),
                 title, ModalityType.APPLICATION_MODAL);
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
         JPanel body = new JPanel(new BorderLayout(0, 16));
@@ -34,9 +47,9 @@ public class CreateDialogBox extends JDialog {
             new CreateDialogBox("Results", "No matching records.");
             return;
         }
-        Window owner = KeyboardFocusManager.getCurrentKeyboardFocusManager().getActiveWindow();
+        Window owner = visibleOwner();
         int width = owner == null ? 700 : Math.min(760, owner.getWidth() - 70);
-        table.setPreferredScrollableViewportSize(new Dimension(width, Math.min(260, table.getRowCount() * 36)));
+        table.setPreferredScrollableViewportSize(new Dimension(width, Math.min(230, table.getRowCount() * 36)));
         new CreateDialogBox("Results", new JScrollPane(table));
     }
 
