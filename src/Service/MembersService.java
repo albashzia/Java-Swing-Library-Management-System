@@ -12,6 +12,10 @@ public class MembersService {
     private final ArrayListsManager manager = ArrayListsManager.instance;
     private final ArrayList<Member> members = manager.returnMembersArrayList();
 
+    public ArrayList<Member> getMembers(){
+        return new ArrayList<>(members);
+    }
+
     public Member searchMemberById(String id){
         if (id.trim().isEmpty()){
             throw new IllegalArgumentException("Enter a member ID.");
