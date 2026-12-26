@@ -2,49 +2,78 @@ package Service;
 
 import Code.ArrayListsManager;
 import Code.Book;
-import GUI.AdditionalClasses.CreateDialogBox;
+import Code.IssuedBook;
 
 import java.util.ArrayList;
+import java.util.Locale;
 
 public class BooksService {
-
-    ArrayListsManager manager = ArrayListsManager.instance;
-    ArrayList<Book> bookArrayList = manager.returnBooksArrayList();
+    private final ArrayListsManager manager = ArrayListsManager.instance;
+    private final ArrayList<Book> bookArrayList = manager.returnBooksArrayList();
 
     public boolean addBook(String id,String name,String author,int quantity){
-        Book book = new Book(id,name,author,quantity);
-        boolean success = manager.addBook(book);
-        if (success){
-            CreateDialogBox dialogBox = new CreateDialogBox("Success", "Book Added Successfully");
+        if (searchBookById(id) != null){
+            throw new IllegalArgumentException("Book ID already exists.");
         }
-        else {
-            success= false;
+        if (name.trim().isEmpty() || author.trim().isEmpty()){
+            throw new IllegalArgumentException("Enter the book title and author.");
         }
-        return success;
+        if (quantity <= 0){
+            throw new IllegalArgumentException("Quantity must be positive.");
+        }
+        return manager.addBook(new Book(id.trim(), name.trim(), author.trim(), quantity));
     }
 
     public void removeBook(String id){
-        Book removableBook = null;
-        for (int i = 0; i < bookArrayList.size(); i++) {
-            if (bookArrayList.get(i).getId().equalsIgnoreCase(id)){
-                removableBook = bookArrayList.get(i);
+        Book book = requireBook(id);
+        for (IssuedBook loan : manager.returnIssuedBooks()){
+            if (loan.getBook() == book){
+                throw new IllegalArgumentException("Return all issued copies first.");
             }
         }
-        if(removableBook!=null){
-            manager.removeBookById(removableBook);
-        }
+        manager.removeBookById(book);
     }
 
     public Book searchBookById(String id){
-        Book searchableBook = null;
-        for (int i = 0; i < bookArrayList.size(); i++) {
-            if (bookArrayList.get(i).getId().equalsIgnoreCase(id)){
-                searchableBook = bookArrayList.get(i);
+        if (id.trim().isEmpty()){
+            throw new IllegalArgumentException("Enter a book ID.");
+        }
+        for (Book book : bookArrayList){
+            if (book.getId().equalsIgnoreCase(id.trim())){
+                return book;
             }
         }
-        if(searchableBook !=null){
-            return searchableBook;
+        return null;
+    }
+
+    public Book requireBook(String id){
+        Book book = searchBookById(id);
+        if (book == null){
+            throw new IllegalArgumentException("Book not found.");
         }
-        return searchableBook;
+        return book;
+    }
+
+    public ArrayList<Book> searchBookByTitle(String title){
+        return searchBooks(title, true);
+    }
+
+    public ArrayList<Book> searchBookByAuthor(String author){
+        return searchBooks(author, false);
+    }
+
+    private ArrayList<Book> searchBooks(String text, boolean byTitle){
+        String query = text.trim().toLowerCase(Locale.ROOT);
+        if (query.isEmpty()){
+            throw new IllegalArgumentException("Enter a search term.");
+        }
+        ArrayList<Book> matches = new ArrayList<>();
+        for (Book book : bookArrayList){
+            String value = byTitle ? book.getBookTitle() : book.getBookAuthor();
+            if (value.toLowerCase(Locale.ROOT).contains(query)){
+                matches.add(book);
+            }
+        }
+        return matches;
     }
 }
