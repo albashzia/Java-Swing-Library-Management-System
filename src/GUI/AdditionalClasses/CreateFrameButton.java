@@ -67,7 +67,8 @@ public class CreateFrameButton extends JButton {
                 GridLayout layout = (GridLayout) grid.getLayout();
                 if (columns != layout.getColumns()){
                     layout.setColumns(columns);
-                    body.revalidate();
+                    grid.revalidate();
+                    grid.repaint();
                 }
             }
         });
