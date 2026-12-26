@@ -1,9 +1,8 @@
 package GUI.BookFrames;
 
-import Code.ArrayListsManager;
-import Code.Book;
 import GUI.AdditionalClasses.*;
 import Service.BooksService;
+
 
 import javax.swing.*;
 import java.awt.*;
@@ -105,22 +104,24 @@ public class AddBookFrame implements ActionListener {
 
     @Override
     public void actionPerformed(ActionEvent e){
-        if (e.getSource()==backButton){
+        if (e.getSource() == backButton){
             abFrame.dispose();
             new BooksHomeFrame();
+            return;
         }
-
-        if (e.getSource()==submitButton){
-            String id = idTextField.getText();
-            String name = titleTextField.getText();
-            String author = authorTextField.getText();
-            int quantity = Integer.parseInt(quantityTextField.getText());
-            Boolean success = service.addBook(id,name,author,quantity);
-            if (success){
+        if (e.getSource() == submitButton){
+            try {
+                int quantity = Integer.parseInt(quantityTextField.getText().trim());
+                service.addBook(idTextField.getText(), titleTextField.getText(), authorTextField.getText(), quantity);
+                new CreateDialogBox("Success", "Book added.");
                 idTextField.setText("");
                 titleTextField.setText("");
                 authorTextField.setText("");
                 quantityTextField.setText("");
+            } catch (NumberFormatException ex){
+                new CreateDialogBox("Error", "Enter a whole number for quantity.");
+            } catch (IllegalArgumentException | IllegalStateException ex){
+                new CreateDialogBox("Error", ex.getMessage());
             }
         }
     }
