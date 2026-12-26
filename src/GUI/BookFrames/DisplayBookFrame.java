@@ -29,20 +29,7 @@ public class DisplayBookFrame implements ActionListener {
         dbFrame.setLocationRelativeTo(null);
         dbFrame.setTitle("Display Book");
 
-        String[] columns = {"Books Id", "Books Name", "Author Name", "Quantity"};
-
-        ArrayList<Book> books = manager.returnBooksArrayList();
-
-        String[][] data = new String[books.size()][4];
-        for (int i = 0; i < books.size();i++){
-            data[i][0] = books.get(i).getId();
-            data[i][1] = books.get(i).getBookTitle();
-            data[i][2] = books.get(i).getBookAuthor();
-            data[i][3] = Integer.toString((books.get(i).getQuantity()));
-        }
-
-        JTable table = new JTable(data,columns);
-
+        JTable table = createTable(manager.returnBooksArrayList());
         JScrollPane scrollPane = new JScrollPane(table);
         scrollPane.setBounds(50,150,700,300);
 
@@ -54,6 +41,23 @@ public class DisplayBookFrame implements ActionListener {
         dbFrame.add(label1);
         dbFrame.add(backButton);
         dbFrame.setVisible(true);
+    }
+
+    public static JTable createTable(java.util.List<Book> books){
+        String[] columns = {"Books Id", "Books Name", "Author Name", "Available"};
+
+
+        String[][] data = new String[books.size()][4];
+        for (int i = 0; i < books.size();i++){
+            data[i][0] = books.get(i).getId();
+            data[i][1] = books.get(i).getBookTitle();
+            data[i][2] = books.get(i).getBookAuthor();
+            data[i][3] = Integer.toString((books.get(i).getQuantity()));
+        }
+
+        JTable table = new JTable(data,columns);
+        table.setDefaultEditor(Object.class, null);
+        return table;
     }
 
     @Override
