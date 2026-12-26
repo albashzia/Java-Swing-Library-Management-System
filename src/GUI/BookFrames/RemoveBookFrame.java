@@ -8,7 +8,6 @@ import Service.BooksService;
 
 import GUI.AdditionalClasses.CreateDialogBox;
 import javax.swing.*;
-import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
@@ -18,44 +17,20 @@ public class RemoveBookFrame implements ActionListener {
 
     CreateBackButton backButton = new CreateBackButton();
     CreateExitButton exitButton = new CreateExitButton();
-    CreateSubmitButton submitButton = new CreateSubmitButton(320, 300, 160, 50, "Remove Book");
+    CreateSubmitButton submitButton = new CreateSubmitButton("Remove Book");
     CreateLabel label1 = new CreateLabel("Remove a Book");
 
     BooksService service = new BooksService();
 
-    JLabel idLabel = new JLabel();
     JTextField idTextField = new JTextField();
 
     RemoveBookFrame() {
-
-        rbFrame.setSize(800, 600);
-        rbFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        rbFrame.setLayout(null);
-        rbFrame.setLocationRelativeTo(null);
-        rbFrame.setTitle("Remove Book");
-
-        idLabel.setText("Enter book id : ");
-        idLabel.setBounds(10,150,200,100);
-        idLabel.setFont(new Font("Comic Sans", Font.PLAIN, 25));
-
-        idTextField.setBounds(10,220,760,30);
-        idTextField.setFont(new Font("Comic", Font.BOLD, 20));
-        idTextField.setForeground(Color.WHITE);
-        idTextField.setBackground(Color.BLACK);
-        idTextField.setCaretColor(Color.WHITE);
-
         submitButton.addActionListener(this);
         backButton.addActionListener(this);
 
-        rbFrame.add(label1);
-
-        rbFrame.add(submitButton);
-        rbFrame.add(exitButton);
-        rbFrame.add(backButton);
-
-        rbFrame.add(idLabel);
-        rbFrame.add(idTextField);
-
+        JScrollPane form = submitButton.form(rbFrame,
+                CreateSubmitButton.field("Book ID", idTextField));
+        label1.install(rbFrame, form, backButton, exitButton);
         rbFrame.setVisible(true);
     }
 
