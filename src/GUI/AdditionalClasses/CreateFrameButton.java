@@ -4,6 +4,8 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ComponentAdapter;
 import java.awt.event.ComponentEvent;
+import java.awt.event.FocusAdapter;
+import java.awt.event.FocusEvent;
 
 public class CreateFrameButton extends JButton {
     public CreateFrameButton(String text,int x, int y){
@@ -25,13 +27,23 @@ public class CreateFrameButton extends JButton {
         button.setOpaque(true);
         button.setBackground(background);
         button.setRolloverEnabled(true);
+        button.setFocusPainted(false);
+        button.addFocusListener(new FocusAdapter(){
+            public void focusGained(FocusEvent event){
+                button.setBackground(background.equals(Color.WHITE) ? new Color(221, 242, 237) : background.darker());
+                button.scrollRectToVisible(new Rectangle(button.getSize()));
+            }
+            public void focusLost(FocusEvent event){
+                button.setBackground(background);
+            }
+        });
         button.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
         button.setBorder(BorderFactory.createCompoundBorder(
                 BorderFactory.createLineBorder(background.equals(Color.WHITE) ? CreateLabel.LINE : background),
                 BorderFactory.createEmptyBorder(10, 18, 10, 18)));
         button.getModel().addChangeListener(e -> {
             ButtonModel model = button.getModel();
-            if (model.isPressed() || model.isRollover()){
+            if (model.isPressed() || model.isRollover() || button.hasFocus()){
                 button.setBackground(background.equals(Color.WHITE) ? new Color(221, 242, 237) : background.darker());
             } else {
                 button.setBackground(background);
