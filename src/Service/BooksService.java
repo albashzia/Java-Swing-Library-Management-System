@@ -4,6 +4,8 @@ import Code.ArrayListsManager;
 import Code.Book;
 import Code.IssuedBook;
 
+import Code.Member;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Locale;
 
@@ -75,5 +77,63 @@ public class BooksService {
             }
         }
         return matches;
+    }
+
+    private final MembersService members = new MembersService();
+    private final ArrayList<IssuedBook> loans = manager.returnIssuedBooks();
+
+    public ArrayList<IssuedBook> getIssuedBooks(){
+        return loans;
+    }
+
+    public ArrayList<IssuedBook> issuedToMember(String id){
+        Member member = members.requireMember(id);
+        ArrayList<IssuedBook> matches = new ArrayList<>();
+        for (IssuedBook loan : loans){
+            if (loan.getMember() == member){
+                matches.add(loan);
+            }
+        }
+        return matches;
+    }
+
+    private IssuedBook findLoan(Book book, Member member){
+        for (IssuedBook loan : loans){
+            if (loan.getBook() == book && loan.getMember() == member){
+                return loan;
+            }
+        }
+        return null;
+    }
+
+    public void issueBook(String bookId, String memberId){
+        Book book = requireBook(bookId);
+        Member member = members.requireMember(memberId);
+        if (findLoan(book, member) != null){
+            throw new IllegalArgumentException("Member already has this book.");
+        }
+        book.issueCopy();
+        IssuedBook loan = new IssuedBook(book, member, LocalDate.now().toString());
+        loans.add(loan);
+        manager.saveChanges(() -> {
+            loans.remove(loan);
+            book.returnCopy();
+        });
+    }
+
+    public void returnBook(String bookId, String memberId){
+        Book book = requireBook(bookId);
+        Member member = members.requireMember(memberId);
+        IssuedBook loan = findLoan(book, member);
+        if (loan == null){
+            throw new IllegalArgumentException("This book is not issued to that member.");
+        }
+        int index = loans.indexOf(loan);
+        loans.remove(index);
+        book.returnCopy();
+        manager.saveChanges(() -> {
+            loans.add(index, loan);
+            book.issueCopy();
+        });
     }
 }
