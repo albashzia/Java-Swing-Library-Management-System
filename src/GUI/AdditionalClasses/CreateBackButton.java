@@ -4,12 +4,9 @@ import javax.swing.*;
 import java.awt.*;
 
 public class CreateBackButton extends JButton {
-    public CreateBackButton() {
-        this.setBackground(Color.BLACK);
-        this.setForeground(Color.WHITE);
-        this.setLocation(50, 470);
-        this.setSize(100, 50);
-        this.setText("Back");
-        this.setFocusable(false);
+    public CreateBackButton(){
+        super("Back");
+        CreateFrameButton.style(this, Color.WHITE, CreateLabel.INK);
+        setBounds(50,470,100,50);
     }
 }
