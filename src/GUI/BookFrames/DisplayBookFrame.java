@@ -1,6 +1,6 @@
 package GUI.BookFrames;
 
-import Code.ArrayListsManager;
+import Service.BooksService;
 import Code.Book;
 import GUI.AdditionalClasses.CreateBackButton;
 import GUI.AdditionalClasses.CreateExitButton;
@@ -9,7 +9,6 @@ import GUI.AdditionalClasses.CreateLabel;
 import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.util.ArrayList;
 
 public class DisplayBookFrame implements ActionListener {
 
@@ -18,7 +17,7 @@ public class DisplayBookFrame implements ActionListener {
     CreateExitButton exitButton = new CreateExitButton();
     CreateLabel label1 = new CreateLabel("Display Books");
 
-    ArrayListsManager manager = ArrayListsManager.instance;
+    BooksService service = new BooksService();
 
 
     DisplayBookFrame(){
@@ -29,15 +28,11 @@ public class DisplayBookFrame implements ActionListener {
         dbFrame.setLocationRelativeTo(null);
         dbFrame.setTitle("Display Book");
 
-        ArrayList<Book> books = manager.returnBooksArrayList();
-        ArrayList<Book> availableBooks = new ArrayList<>(books);
-        availableBooks.removeIf(book -> book.getQuantity() <= 0);
-
         JCheckBox availableOnly = new JCheckBox("Available books only", true);
         availableOnly.setBounds(50,110,250,30);
-        JScrollPane scrollPane = new JScrollPane(createTable(availableBooks));
+        JScrollPane scrollPane = new JScrollPane(createTable(service.getAvailableBooks()));
         availableOnly.addActionListener(e -> {
-            scrollPane.setViewportView(createTable(availableOnly.isSelected() ? availableBooks : books));
+            scrollPane.setViewportView(createTable(availableOnly.isSelected() ? service.getAvailableBooks() : service.getBooks()));
         });
         dbFrame.add(availableOnly);
         scrollPane.setBounds(50,150,700,300);
