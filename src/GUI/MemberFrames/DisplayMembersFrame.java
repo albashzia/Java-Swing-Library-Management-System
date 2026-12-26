@@ -1,6 +1,6 @@
 package GUI.MemberFrames;
 
-import Code.ArrayListsManager;
+import Service.MembersService;
 import Code.Member;
 import GUI.AdditionalClasses.CreateBackButton;
 import GUI.AdditionalClasses.CreateExitButton;
@@ -9,7 +9,6 @@ import GUI.AdditionalClasses.CreateLabel;
 import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.util.ArrayList;
 
 public class DisplayMembersFrame implements ActionListener {
     JFrame dmFrame = new JFrame();
@@ -17,7 +16,7 @@ public class DisplayMembersFrame implements ActionListener {
     CreateExitButton exitButton = new CreateExitButton();
     CreateLabel label1 = new CreateLabel("Display Members");
 
-    ArrayListsManager manager = ArrayListsManager.instance;
+    MembersService service = new MembersService();
 
     DisplayMembersFrame(){
 
@@ -27,7 +26,7 @@ public class DisplayMembersFrame implements ActionListener {
         dmFrame.setLocationRelativeTo(null);
         dmFrame.setTitle("Display Members");
 
-        JTable table = createTable(manager.returnMembersArrayList());
+        JTable table = createTable(service.getMembers());
         JScrollPane scrollPane = new JScrollPane(table);
         scrollPane.setBounds(100,150,600,300);
 
