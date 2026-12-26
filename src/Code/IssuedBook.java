@@ -13,7 +13,7 @@ public class IssuedBook implements Serializable {
         this.issueDate = null;
     }
 
-    IssuedBook(Book book, Member member, String issueDate){
+    public IssuedBook(Book book, Member member, String issueDate){
         this.book = book;
         this.member = member;
         this.issueDate = issueDate;
