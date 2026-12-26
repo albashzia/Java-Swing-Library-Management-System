@@ -10,7 +10,6 @@ import Service.MembersService;
 import GUI.MemberFrames.DisplayMembersFrame;
 import java.util.Collections;
 import javax.swing.*;
-import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
@@ -21,36 +20,16 @@ public class SearchMemberByIDFrame implements ActionListener {
     CreateLabel label = new CreateLabel("Search Member by ID");
     CreateExitButton exitButton = new CreateExitButton();
     CreateBackButton backButton = new CreateBackButton();
-    CreateSubmitButton submitButton = new CreateSubmitButton(280,270,"Search");
-    JLabel idLabel = new JLabel();
+    CreateSubmitButton submitButton = new CreateSubmitButton("Search");
     JTextField idTextField = new JTextField();
 
     SearchMemberByIDFrame(){
-        smiFrame.setSize(800,600);
-        smiFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        smiFrame.setLayout(null);
-        smiFrame.setLocationRelativeTo(null);
-        smiFrame.setTitle("Search Members by ID");
-
-        idLabel.setText("Enter Member ID : ");
-        idLabel.setBounds(10,150,200,100);
-        idLabel.setFont(new Font("Cosmic Sans",Font.PLAIN,20));
-
-        idTextField.setBounds(10,220,760,30);
-        idTextField.setFont(new Font("Consolas",Font.BOLD,20));
-        idTextField.setForeground(Color.WHITE);
-        idTextField.setBackground(Color.BLACK);
-        idTextField.setCaretColor(Color.WHITE);
-
         submitButton.addActionListener(this);
         backButton.addActionListener(this);
 
-        smiFrame.add(submitButton);
-        smiFrame.add(idTextField);
-        smiFrame.add(idLabel);
-        smiFrame.add(backButton);
-        smiFrame.add(exitButton);
-        smiFrame.add(label);
+        JScrollPane form = submitButton.form(smiFrame,
+                CreateSubmitButton.field("Member ID", idTextField));
+        label.install(smiFrame, form, backButton, exitButton);
         smiFrame.setVisible(true);
     }
 
