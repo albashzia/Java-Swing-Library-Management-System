@@ -17,23 +17,16 @@ public class BooksHomeFrame implements ActionListener {
     CreateExitButton exitButton = new CreateExitButton();
     CreateLabel label1 = new CreateLabel("Books Management");
 
-    CreateFrameButton button1 = new CreateFrameButton("Add Book",80,130);
-    CreateFrameButton button2 = new CreateFrameButton("Remove Book",300,130);
-    CreateFrameButton button3 = new CreateFrameButton("Search Book",520,130);
-    CreateFrameButton button4 = new CreateFrameButton("Display Books",80,240);
-    CreateFrameButton button5 = new CreateFrameButton("Issue Book",300,240);
-    CreateFrameButton button6 = new CreateFrameButton("Return Book",520,240);
-    CreateFrameButton button7 = new CreateFrameButton("All  Issued Books",300,350);
+    CreateFrameButton button1 = new CreateFrameButton("Add Book");
+    CreateFrameButton button2 = new CreateFrameButton("Remove Book");
+    CreateFrameButton button3 = new CreateFrameButton("Search Book");
+    CreateFrameButton button4 = new CreateFrameButton("Display Books");
+    CreateFrameButton button5 = new CreateFrameButton("Issue Book");
+    CreateFrameButton button6 = new CreateFrameButton("Return Book");
+    CreateFrameButton button7 = new CreateFrameButton("All  Issued Books");
 
     public BooksHomeFrame(){
-        bhFrame.setSize(800,600);
-        bhFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        bhFrame.setLayout(null);
-        bhFrame.setLocationRelativeTo(null);
-        bhFrame.setTitle("Books Management");
-
         backButton.addActionListener(this);
-
         button1.addActionListener(this);
         button2.addActionListener(this);
         button3.addActionListener(this);
@@ -42,17 +35,8 @@ public class BooksHomeFrame implements ActionListener {
         button6.addActionListener(this);
         button7.addActionListener(this);
 
-        bhFrame.add(exitButton);
-        bhFrame.add(button1);
-        bhFrame.add(button2);
-        bhFrame.add(button3);
-        bhFrame.add(button4);
-        bhFrame.add(button5);
-        bhFrame.add(button6);
-        bhFrame.add(button7);
-
-        bhFrame.add(label1);
-        bhFrame.add(backButton);
+        JScrollPane menu = CreateFrameButton.menu(button1, button2, button3, button4, button5, button6, button7);
+        label1.install(bhFrame, menu, backButton, exitButton);
         bhFrame.setVisible(true);
     }
 
