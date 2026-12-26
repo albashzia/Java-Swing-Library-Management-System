@@ -1,40 +1,65 @@
 package Code;
 
+import DataManager.BooksData;
 import java.util.ArrayList;
 
 public class ArrayListsManager {
+    public static final ArrayListsManager instance = new ArrayListsManager();
+    private final BooksData data = new BooksData();
+    private final ArrayList<Book> bookArrayList = new ArrayList<>();
+    private final ArrayList<Member> memberArrayList = new ArrayList<>();
+    private final ArrayList<IssuedBook> issuedBooks = new ArrayList<>();
+    private final ArrayList<StudyRoom> rooms = new ArrayList<>();
 
-    public static ArrayListsManager instance = new ArrayListsManager();
-    ArrayList<Book> bookArrayList;
-    ArrayList<Member> memberArrayList;
+    private ArrayListsManager(){
+        data.loadData(bookArrayList, memberArrayList, issuedBooks, rooms);
+        if (rooms.isEmpty()){
+            for (int i = 1; i <= 10; i++){
+                rooms.add(new StudyRoom(String.valueOf(i), null));
+            }
+        }
+    }
 
-    public ArrayListsManager(){
-        bookArrayList = new ArrayList<>();
-        memberArrayList = new ArrayList<>();
+    public void saveChanges(Runnable undo){
+        try {
+            data.saveData(bookArrayList, memberArrayList, issuedBooks, rooms);
+        } catch (IllegalStateException e){
+            undo.run();
+            throw e;
+        }
     }
 
     public boolean addBook(Book book){
-        boolean success = true;
         bookArrayList.add(book);
-        return success;
+        saveChanges(() -> bookArrayList.remove(book));
+        return true;
     }
 
-
-    public void removeBookById(Book book) {
-        bookArrayList.remove(book);
+    public void removeBookById(Book book){
+        int index = bookArrayList.indexOf(book);
+        if (bookArrayList.remove(book)){
+            saveChanges(() -> bookArrayList.add(index, book));
+        }
     }
 
-    // Fetching data, returning array lists for DisplayBookFrame class
     public ArrayList<Book> returnBooksArrayList(){
         return bookArrayList;
     }
 
     public void addMember(Member member){
         memberArrayList.add(member);
+        saveChanges(() -> memberArrayList.remove(member));
     }
 
-    // Fetching data, returning array lists for DisplayMembersFrame class
     public ArrayList<Member> returnMembersArrayList(){
         return memberArrayList;
+    }
+
+    public ArrayList<IssuedBook> returnIssuedBooks(){
+        return issuedBooks;
+    }
+
+    public ArrayList<StudyRoom> returnRooms(){
+        return rooms;
     }
 }
