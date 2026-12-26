@@ -1,12 +1,12 @@
 package GUI.BookFrames;
 
-import Code.ArrayListsManager;
 import GUI.AdditionalClasses.CreateBackButton;
 import GUI.AdditionalClasses.CreateExitButton;
 import GUI.AdditionalClasses.CreateLabel;
 import GUI.AdditionalClasses.CreateSubmitButton;
 import Service.BooksService;
 
+import GUI.AdditionalClasses.CreateDialogBox;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
@@ -60,15 +60,20 @@ public class RemoveBookFrame implements ActionListener {
     }
 
     @Override
-    public void actionPerformed(ActionEvent e) {
-        if (e.getSource() == backButton) {
+    public void actionPerformed(ActionEvent e){
+        if (e.getSource() == backButton){
             rbFrame.dispose();
             new BooksHomeFrame();
+            return;
         }
-
-        if (e.getSource() == submitButton) {
-            String id = idTextField.getText();
-            service.removeBook(id);
+        if (e.getSource() == submitButton){
+            try {
+                service.removeBook(idTextField.getText());
+                new CreateDialogBox("Success", "Book removed.");
+                idTextField.setText("");
+            } catch (IllegalArgumentException | IllegalStateException ex){
+                new CreateDialogBox("Error", ex.getMessage());
+            }
         }
     }
 }
