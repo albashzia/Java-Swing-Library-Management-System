@@ -4,13 +4,19 @@ import GUI.AdditionalClasses.CreateBackButton;
 import GUI.AdditionalClasses.CreateExitButton;
 import GUI.AdditionalClasses.CreateLabel;
 
+import GUI.AdditionalClasses.CreateDialogBox;
+import Service.BooksService;
+import GUI.AdditionalClasses.CreateSubmitButton;
+import GUI.BookFrames.DisplayIssuedBooksFrame;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
 public class IssuedToMemberFrame implements ActionListener {
+    BooksService service = new BooksService();
     JFrame itmFrame = new JFrame();
+    CreateSubmitButton submitButton = new CreateSubmitButton(350,220,"Search");
     JLabel idLabel = new JLabel();
     JTextField idTextField = new JTextField();
     CreateBackButton backButton = new CreateBackButton();
@@ -34,8 +40,10 @@ public class IssuedToMemberFrame implements ActionListener {
         itmFrame.setLocationRelativeTo(null);
         itmFrame.setTitle("Book Issued to Member");
 
+        submitButton.addActionListener(this);
         backButton.addActionListener(this);
 
+        itmFrame.add(submitButton);
         itmFrame.add(idLabel);
         itmFrame.add(idTextField);
         itmFrame.add(exitButton);
@@ -45,9 +53,17 @@ public class IssuedToMemberFrame implements ActionListener {
     }
     @Override
     public void actionPerformed(ActionEvent e){
-        if (e.getSource()==backButton){
+        if (e.getSource() == backButton){
             itmFrame.dispose();
             new MembersHomeFrame();
+            return;
+        }
+        if (e.getSource() == submitButton){
+            try {
+                CreateDialogBox.showResults(DisplayIssuedBooksFrame.createTable(service.issuedToMember(idTextField.getText())));
+            } catch (IllegalArgumentException | IllegalStateException ex){
+                new CreateDialogBox("Error", ex.getMessage());
+            }
         }
     }
 }
