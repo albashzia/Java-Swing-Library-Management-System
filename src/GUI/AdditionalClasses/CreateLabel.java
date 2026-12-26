@@ -12,6 +12,7 @@ public class CreateLabel extends JLabel {
     static final Color LINE = new Color(204, 216, 214);
     static final Color GOLD = new Color(245, 188, 92);
     private static Rectangle lastBounds;
+    private static boolean maximized;
 
     public CreateLabel(String title){
         super(title);
@@ -78,6 +79,15 @@ public class CreateLabel extends JLabel {
         } else {
             frame.setBounds(lastBounds);
         }
+        // Set the normal bounds first so Restore returns to the user's previous size.
+        if (maximized){
+            frame.setExtendedState(JFrame.MAXIMIZED_BOTH);
+        }
+        frame.addWindowStateListener(e -> {
+            if (frame.isShowing() && (e.getNewState() & JFrame.ICONIFIED) == 0){
+                maximized = (e.getNewState() & JFrame.MAXIMIZED_BOTH) == JFrame.MAXIMIZED_BOTH;
+            }
+        });
         frame.addComponentListener(new ComponentAdapter(){
             public void componentMoved(ComponentEvent e){
                 rememberSize();
