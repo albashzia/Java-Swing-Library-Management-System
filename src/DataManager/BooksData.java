@@ -14,7 +14,27 @@ public class BooksData {
     private final File bookFile = new File("AllBooks.ser");
 
     public void saveData(ArrayList<Book> books){
-        saveData(books, new ArrayList<>(), new ArrayList<>(), new ArrayList<>());
+        ArrayList<Member> members = new ArrayList<>();
+        ArrayList<IssuedBook> loans = new ArrayList<>();
+        ArrayList<StudyRoom> rooms = new ArrayList<>();
+        loadData(new ArrayList<>(), members, loans, rooms);
+
+        // Loans must reference the book objects in the replacement catalog.
+        for (int i = 0; i < loans.size(); i++){
+            IssuedBook loan = loans.get(i);
+            Book match = null;
+            for (Book book : books){
+                if (book.getId().equalsIgnoreCase(loan.getBook().getId())){
+                    match = book;
+                    break;
+                }
+            }
+            if (match == null){
+                throw new IllegalArgumentException("Return all issued copies before removing a book.");
+            }
+            loans.set(i, new IssuedBook(match, loan.getMember(), loan.getIssueDate()));
+        }
+        saveData(books, members, loans, rooms);
     }
 
     public void saveData(ArrayList<Book> books, ArrayList<Member> members,
