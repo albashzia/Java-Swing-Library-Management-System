@@ -1,12 +1,14 @@
 package GUI.BookFrames.SearchBookFrames;
 
-import Code.Book;
 import GUI.AdditionalClasses.CreateBackButton;
 import GUI.AdditionalClasses.CreateExitButton;
 import GUI.AdditionalClasses.CreateLabel;
 import GUI.AdditionalClasses.CreateSubmitButton;
 import Service.BooksService;
 
+import GUI.AdditionalClasses.CreateDialogBox;
+import GUI.BookFrames.DisplayBookFrame;
+import java.util.Collections;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
@@ -53,33 +55,16 @@ public class SearchBookByIdFrame implements ActionListener {
     }
     @Override
     public void actionPerformed(ActionEvent e){
-        if(e.getSource()==backButton){
+        if (e.getSource() == backButton){
             sbiFrame.dispose();
             new SearchBookFrame();
+            return;
         }
-
-        if(e.getSource()==submitButton){
-            String id = idTextField.getText();
-            Book searchedBook = service.searchBookById(id);
-            if (searchedBook!=null){
-                String bookId = searchedBook.getId();
-                String bookTitle = searchedBook.getBookTitle();
-                String bookAuthor = searchedBook.getBookAuthor();
-                int bookQuantity = searchedBook.getQuantity();
-                JLabel bookDisplayLabel = new JLabel();
-                bookDisplayLabel.setBounds(20,250,400,300);
-                bookDisplayLabel.setFont(new Font("Cosmic",Font.PLAIN,20));
-                bookDisplayLabel.setText(
-                        "<html>" +
-                                "ID: " + bookId + "<br>" +
-                                "Title: " + bookTitle + "<br>" +
-                                "Author: " + bookAuthor + "<br>" +
-                                "Quantity: " + bookQuantity +
-                                "</html>"
-                );
-                sbiFrame.add(bookDisplayLabel);
-                sbiFrame.revalidate();
-                sbiFrame.repaint();
+        if (e.getSource() == submitButton){
+            try {
+                CreateDialogBox.showResults(DisplayBookFrame.createTable(Collections.singletonList(service.requireBook(idTextField.getText()))));
+            } catch (IllegalArgumentException | IllegalStateException ex){
+                new CreateDialogBox("Error", ex.getMessage());
             }
         }
     }
