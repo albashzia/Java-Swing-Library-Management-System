@@ -3,6 +3,7 @@ package Code;
 import java.io.Serializable;
 
 public class Book implements Serializable {
+    private static final long serialVersionUID = 689886772300217320L;
     private String bookId;
     private String bookTitle;
     private String bookAuthor;
@@ -33,5 +34,16 @@ public class Book implements Serializable {
 
     public int getQuantity() {
         return quantity;
+    }
+
+    public void issueCopy(){
+        if (quantity <= 0){
+            throw new IllegalArgumentException("No copies available.");
+        }
+        quantity--;
+    }
+
+    public void returnCopy(){
+        quantity++;
     }
 }
