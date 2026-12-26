@@ -57,13 +57,17 @@ public class MembersService {
         if (name.trim().isEmpty()){
             throw new IllegalArgumentException("Enter a member name.");
         }
-        if (!phone.trim().matches("[+]?[0-9][0-9 ()-]*")){
+        String phoneDigits = phone.trim().replace(" ", "").replace("-", "");
+        if (!phoneDigits.matches("[+]?[0-9]*(\\([0-9]+\\))?[0-9]+")
+                || phone.trim().startsWith("-") || phone.trim().endsWith("-")){
             throw new IllegalArgumentException("Enter a valid phone number.");
         }
-        if (!email.trim().matches("[^@\\s]+@[^@\\s]+[.][^@\\s]+")){
+        email = email.trim();
+        if (email.startsWith(".") || email.contains("..") || email.contains(".@")
+                || !email.matches("[^@\\s]+@[^@\\s.]+(?:[.][^@\\s.]+)+")){
             throw new IllegalArgumentException("Enter a valid email address.");
         }
-        manager.addMember(new Member(id.trim(), name.trim(), phone.trim(), email.trim()));
+        manager.addMember(new Member(id.trim(), name.trim(), phone.trim(), email));
     }
 
     public void removeMember(String id){
