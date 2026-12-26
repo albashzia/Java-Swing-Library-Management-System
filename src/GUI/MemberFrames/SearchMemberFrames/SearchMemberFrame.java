@@ -16,29 +16,19 @@ public class SearchMemberFrame implements ActionListener {
     CreateExitButton exitButton = new CreateExitButton();
     CreateLabel label1 = new CreateLabel("Search Member");
 
-    CreateFrameButton button1 = new CreateFrameButton("Use ID",180,200);
-    CreateFrameButton button2 = new CreateFrameButton("Use Name",420,200);
+    CreateFrameButton button1 = new CreateFrameButton("Use ID");
+    CreateFrameButton button2 = new CreateFrameButton("Use Name");
 
     public SearchMemberFrame(){
-
-        smFrame.setSize(800,600);
-        smFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        smFrame.setLayout(null);
-        smFrame.setLocationRelativeTo(null);
-        smFrame.setTitle("Search Members");
-
         button1.addActionListener(this);
         button2.addActionListener(this);
-
         backButton.addActionListener(this);
 
-        smFrame.add(button1);
-        smFrame.add(button2);
-        smFrame.add(exitButton);
-        smFrame.add(label1);
-        smFrame.add(backButton);
+        JScrollPane menu = CreateFrameButton.menu(button1, button2);
+        label1.install(smFrame, menu, backButton, exitButton);
         smFrame.setVisible(true);
     }
+
     @Override
     public void actionPerformed(ActionEvent e){
         if (e.getSource()==backButton){
